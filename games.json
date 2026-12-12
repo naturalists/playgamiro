@@ -1,5 +1,15 @@
 [
   {
+    "name": "Orbit Hop",
+    "description": "Tap and release to hop between orbiting planets. Collect stars, chain perfect hops, finish missions, unlock new ships and fly through eight colourful zones. Do not fall behind.",
+    "cover": "covers/orbit-hop.svg",
+    "iframe": "games/orbit-hop/index.html",
+    "category": "Arcade",
+    "ratio": "5:8",
+    "featured": true,
+    "badge": "New"
+  },
+  {
     "name": "Snake",
     "description": "Eat the apples, grow longer and stay off the walls and your own tail. Steer with the arrow keys, WASD or a swipe.",
     "cover": "covers/snake.svg",
