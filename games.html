@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Games | Playgamiro</title><meta name="description" content="Browse every free browser game on Playgamiro."><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#141b4d"><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="wrap">
+<h1>All games</h1><p class="lead">Search by name or filter by type.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search games" aria-label="Search games"><span class="chips" id="chips"></span></div>
+<div class="grid" id="grid"></div>
+</main><script src="js/site.js"></script><script>let G=[],cat="All",q="";
+function draw(){const cats=["All",...new Set(G.map(g=>g.category))];
+$("chips").innerHTML=cats.map(c=>`<button class="chip${c==cat?" on":""}">${esc(c)}</button>`).join("");
+$("grid").innerHTML=G.filter(g=>(cat=="All"||g.category==cat)&&g.name.toLowerCase().includes(q)).map(card).join("")||"<p>No games match that search.</p>"}
+$("chips").onclick=e=>{if(e.target.classList.contains("chip")){cat=e.target.textContent;draw()}};
+$("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
+loadGames().then(g=>{if(!g){$("grid").innerHTML=fail;return}G=g;draw()})</script></body></html>

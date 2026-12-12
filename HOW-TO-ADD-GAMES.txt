@@ -1,0 +1,13 @@
+Add a game = add one block to games.json. Nothing else to edit.
+
+  {
+    "name": "My Game",                       required - shown on the card and play page
+    "description": "One or two sentences.",  required
+    "cover": "covers/my-game.jpg",           required - one image (jpg, png, webp, svg). Best size 640x400 (16:10)
+    "iframe": "https://example.com/game/",   required - the game URL, or a local file like games/my-game.html
+    "category": "Arcade",                    optional - makes the filter buttons (default "Games")
+    "ratio": "16:9"                          optional - game window shape, width:height (default 16:9)
+  }
+
+Put a comma between blocks. Keep the straight quotes. The site must be opened through a web server or
+your host (browsers block games.json when index.html is opened straight from disk). To test locally: npx serve

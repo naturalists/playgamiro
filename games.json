@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Snake",
+    "description": "Eat the apples, grow longer and stay off the walls and your own tail. Steer with the arrow keys, WASD or a swipe.",
+    "cover": "covers/snake.svg",
+    "iframe": "games/snake.html",
+    "category": "Arcade",
+    "ratio": "3:4"
+  },
+  {
+    "name": "2048",
+    "description": "Slide the tiles so matching numbers merge, and build a 2048 tile. Use the arrow keys, WASD or swipe.",
+    "cover": "covers/2048.svg",
+    "iframe": "games/2048.html",
+    "category": "Puzzle",
+    "ratio": "3:4"
+  },
+  {
+    "name": "Memory Match",
+    "description": "Flip two cards at a time and find all eight pairs. Fewer moves means a higher score.",
+    "cover": "covers/memory.svg",
+    "iframe": "games/memory.html",
+    "category": "Puzzle",
+    "ratio": "3:4"
+  },
+  {
+    "name": "Tic-Tac-Toe",
+    "description": "Get three in a row before the computer does. It slips up now and then, so every win counts.",
+    "cover": "covers/tictactoe.svg",
+    "iframe": "games/tictactoe.html",
+    "category": "Classic",
+    "ratio": "3:4"
+  }
+]
