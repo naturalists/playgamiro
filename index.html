@@ -4,4 +4,4 @@
 <body><main class="wrap">
 <section class="hero"><div><h1>Pick a game. Play it right now.</h1><p class="lead">Free games that open in your browser. No downloads, no accounts, no waiting.</p><a class="btn" href="#games">Start playing</a></div><img src="img/hero.svg" alt="" width="420" height="340"></section>
 <h2 id="games">Games</h2><div class="grid" id="grid"></div>
-</main><script src="js/site.js"></script><script>loadGames().then(g=>{$("grid").innerHTML=g?(g.length?g.map(card).join(""):"<p>No games yet.</p>"):fail})</script></body></html>
+</main><script src="js/site.js"></script><script src="js/ads.js"></script><script>loadGames().then(g=>{$("grid").innerHTML=g?(g.length?g.map(card).join(""):"<p>No games yet.</p>"):fail})</script></body></html>
