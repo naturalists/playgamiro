@@ -20,7 +20,7 @@ app.innerHTML=`<div class="pstage${port?" portrait":""}" id="ps" style="--art:ur
 <iframe id="gf" title="${esc(g.name)}" scrolling="no" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
 <div class="ov" id="ov"><img src="${esc(g.cover)}" alt="" width="400" height="400"><h2>${esc(g.name)}</h2><button class="btn big" id="go" type="button">▶ Play</button><p id="ld" hidden><i class="spin"></i> Loading</p></div>
 <div class="rot" id="rot" hidden><i class="ph"></i><p>Rotate your device for the best view</p><button class="btn ghost" id="rotx" type="button">Play anyway</button></div>
-<div class="adslot fsb" data-ad="fsb"></div>
+<div class="adslot fsl" data-ad="rect"></div><div class="adslot fsr" data-ad="rect"></div><div class="adslot fsb" data-ad="fsb"></div>
 <button class="xbtn" id="xfs" type="button" aria-label="Exit fullscreen" hidden>✕</button></div>
 <div class="pbar" id="pb"><div><h1>${esc(g.name)}</h1><a class="tag" href="games.html?cat=${encodeURIComponent(g.category)}">${esc(g.category)}</a></div><div class="acts">${savebtn(g)}<button class="btn ghost" id="sh" type="button">Share</button><button class="btn" id="fs" type="button">⛶ Fullscreen</button></div></div>
 <div class="adslot in" data-ad="lb"></div>
@@ -28,10 +28,21 @@ app.innerHTML=`<div class="pstage${port?" portrait":""}" id="ps" style="--art:ur
 Ads.scan();Ads.game(g.id);Ads.preload();
 const ps=$("ps"),gf=$("gf"),ov=$("ov"),rot=$("rot");let pseudo=false,started=false,rotOk=false,wasFs=false;
 const realFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),inFs=()=>pseudo||realFs();
-function nocur(on){try{const d=gf.contentDocument;if(!d||!d.documentElement)return;let s=d.getElementById("pg-nocur");
- if(on&&!s){s=d.createElement("style");s.id="pg-nocur";s.textContent="*,*::before,*::after{cursor:none!important}";(d.head||d.documentElement).appendChild(s)}else if(!on&&s)s.remove()}catch(e){}}
+const TXT=/INPUT|TEXTAREA|SELECT/,BLK=new Set([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Home","End","Alt","F1","F3","F6","F7","/","'"]);
+function gameKeys(){try{const d=gf.contentDocument,w=gf.contentWindow;if(!d||d.__pgKeys)return;d.__pgKeys=1;
+ w.addEventListener("keydown",e=>{const t=e.target||{},tag=t.tagName||"";if(e.ctrlKey||e.metaKey)return;
+  if(e.key==="Tab"){e.preventDefault();return}
+  if(BLK.has(e.key)&&!TXT.test(tag)&&!/^(BUTTON|A)$/.test(tag)&&!t.isContentEditable)e.preventDefault()},true)}catch(e){}}
+function sendKey(type,e){try{const w=gf.contentWindow,d=gf.contentDocument;(d.activeElement||d.body).dispatchEvent(new w.KeyboardEvent(type,{key:e.key,code:e.code,keyCode:e.keyCode,which:e.which,repeat:e.repeat,shiftKey:e.shiftKey,altKey:e.altKey,bubbles:true,cancelable:true}))}catch(x){}}
+const adBusy=()=>window.__pgAdBusy||window.__pgGameAdBusy;
+["keydown","keyup"].forEach(t=>addEventListener(t,e=>{
+ if(!started||gf.hidden||!inFs()||adBusy()||e.ctrlKey||e.metaKey||(e.altKey&&e.key!=="Alt")||e.key==="Escape"||/^F\d+$/.test(e.key)||TXT.test((document.activeElement||{}).tagName||""))return;
+ e.preventDefault();e.stopImmediatePropagation();if(t=="keydown")focusGame();sendKey(t,e)},true));
+function keepFocus(){if(!started||gf.hidden||!inFs()||adBusy())return;const a=document.activeElement;if(a===gf||TXT.test((a&&a.tagName)||""))return;focusGame()}
+setInterval(keepFocus,400);addEventListener("focus",()=>setTimeout(keepFocus,50));
+function lockPage(on){document.querySelectorAll("header.top,#side,footer,.pbar,.below,.skip,#rail,#anchor").forEach(e=>on?e.setAttribute("inert",""):e.removeAttribute("inert"))}
 function focusGame(){if(!started||gf.hidden)return;try{gf.contentWindow.focus()}catch(e){}gf.focus()}
-function bannerSpace(){const s=ps.querySelector(".fsb"),on=!!(s&&s.isConnected&&s.classList.contains("on")&&inFs());ps.style.setProperty("--fsh",on?s.offsetHeight+"px":"0px");if(on&&!s._ro&&window.ResizeObserver){s._ro=new ResizeObserver(bannerSpace);s._ro.observe(s)}}
+function bannerSpace(){[["fsl","--fsl","offsetWidth"],["fsr","--fsr","offsetWidth"],["fsb","--fsh","offsetHeight"]].forEach(([c,v,p])=>{const s=ps.querySelector("."+c),on=!!(s&&inFs()&&s.offsetParent);ps.style.setProperty(v,on?s[p]+"px":"0px");if(s&&!s._ro&&window.ResizeObserver){s._ro=new ResizeObserver(bannerSpace);s._ro.observe(s)}})}
 new MutationObserver(bannerSpace).observe(ps,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
 function updateRot(){rot.hidden=!(inFs()&&!port&&touch&&innerHeight>innerWidth&&!rotOk&&!g.anyOrientation)}
 function fit(){updateRot();if(inFs())return;
@@ -40,7 +51,7 @@ function fit(){updateRot();if(inFs())return;
  const w=Math.floor(Math.min(col,availH*sr)),h=Math.floor(w/sr);
  ps.style.width=w+"px";ps.style.height=h+"px";$("pb").style.width=w+"px";
  gf.style.width=(port&&sr!=r)?Math.floor(h*r)+"px":"100%"}
-function sync(){const on=inFs();if(wasFs&&!on&&started)Ads.inter();wasFs=on;ps.classList.toggle("pfs",on);document.body.classList.toggle("noscroll",on);$("xfs").hidden=!pseudo;nocur(on);
+function sync(){const on=inFs();if(wasFs&&!on&&started)Ads.inter();wasFs=on;ps.classList.toggle("pfs",on);document.body.classList.toggle("noscroll",on);$("xfs").hidden=!pseudo;lockPage(on);
  if(on){Ads.scan();setTimeout(focusGame,80)}else{try{screen.orientation.unlock()}catch(e){}}bannerSpace();requestAnimationFrame(fit)}
 function setPseudo(on){if(on===pseudo)return;pseudo=on;if(on)history.pushState({pfs:1},"");sync()}
 function exitPseudo(){if(history.state&&history.state.pfs)history.back();else setPseudo(false)}
@@ -61,6 +72,6 @@ $("sh").onclick=async()=>{try{if(navigator.share){await navigator.share({title:g
  await navigator.clipboard.writeText(location.href);$("sh").textContent="Link copied!";setTimeout(()=>$("sh").textContent="Share",1600)}catch(e){}};
 $("go").onclick=()=>{if(started)return;started=true;LS.set("pg_recent",[g.id,...LS.get("pg_recent",[]).filter(x=>x!=g.id)].slice(0,12));$("go").hidden=true;$("ld").hidden=false;
  enter();
- gf.onload=()=>{ov.remove();nocur(inFs());focusGame()};
+ gf.onload=()=>{ov.remove();gameKeys();focusGame()};
  setTimeout(()=>{if(ov.isConnected)ov.remove()},25000);
  Ads.preroll().then(()=>{gf.hidden=false;gf.src=g.iframe})}})</script></body></html>
