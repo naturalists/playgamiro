@@ -41,7 +41,7 @@ button.leave{background:linear-gradient(135deg,#e0475f,#b02a62)}
   <div class="stat" id="menuBest"></div>
   <button id="bPlay">▶ Play</button>
   <button id="bLeave" class="leave" style="display:none">Leave INF Mode</button>
-  <p class="hint">Move: mouse / touch / ← → / A D (auto-fire)<br>Nova: Space or 💥 button<br>Press I any time for ♾ INF mode</p>
+  <p class="hint">Move: mouse / touch / ← → / A D (auto-fire)<br>Nova: Space or 💥 button<br>Press TAB any time for ♾ INF mode</p>
 </div>
 <div class="ov" id="ovPause">
   <h1>PAUSED</h1>
@@ -200,7 +200,7 @@ function gameOver(){
 }
 function toMenu(){state="menu";$("menuBest").textContent="Best: "+Math.floor(best);$("bLeave").style.display=inf?"":"none";showOv("menu")}
 function enterInf(){
-  if(inf)return; // already in INF: I does nothing
+  if(inf)return; // already in INF: TAB does nothing
   inf=true;
   if(state==="play"){lives=3;invuln=0;showOv(null);burst(P.x,P.y,40,"#6df0b0",260,.8)}
   else startRun();
@@ -218,7 +218,7 @@ function useNova(){
   for(let i=0;i<40;i++)burst(rnd(0,W),rnd(0,H),1,"#ffd54a",60,.6);
 }
 window.addEventListener("keydown",e=>{
-  if(e.key==="i"||e.key==="I"){e.preventDefault();e.stopPropagation();enterInf();return}
+  if(e.key==="Tab"){e.preventDefault();e.stopPropagation();enterInf();return}
   keys[e.key.toLowerCase()]=1;
   if(e.key==="m"||e.key==="M")toggleMute();
   if(e.key===" "){e.preventDefault();useNova()}
