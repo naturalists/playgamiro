@@ -41,13 +41,16 @@ function keepFocus(){if(!started||gf.hidden||!inFs()||adBusy())return;const a=do
 setInterval(()=>{keepFocus();if(inFs())layoutAds()},400);addEventListener("focus",()=>setTimeout(keepFocus,50));
 function lockPage(on){document.querySelectorAll("header.top,#side,footer,.pbar,.skip,.below .prose,.below .mh,.below .mosaic").forEach(e=>on?e.setAttribute("inert",""):e.removeAttribute("inert"))}
 function focusGame(){if(!started||gf.hidden)return;try{gf.contentWindow.focus()}catch(e){}gf.focus()}
-const act=el=>!!(el&&el.isConnected&&(el.classList.contains("on")||el.querySelector("iframe")));
+const act=el=>!!(el&&el.isConnected&&!el.dataset.wait&&(el.classList.contains("on")||el.querySelector("iframe")||el.children.length>0));
+let fsSince=0;document.body.insertAdjacentHTML("beforeend",'<div class="adslot fsx" data-ad="fsb"></div>');
 const sideMQ=matchMedia("(min-width:1200px) and (min-height:620px)");
 function layoutAds(){const on=inFs(),rail=$("rail"),rs=rail?[...rail.querySelectorAll(".adslot")]:[],railOn=!!(rail&&rail.offsetParent!==null),anc=$("anchor"),lb=document.querySelector('.adslot[data-ad="lb"]'),side=on&&sideMQ.matches&&railOn;
  const want=new Map();if(side){if(act(rs[0]))want.set(rs[0],"l");if(act(rs[1]))want.set(rs[1],"r")}
- if(on){const b=act(anc)?anc:act(lb)&&lb.offsetParent!==null?lb:null;if(b)want.set(b,"b")}
+ if(on&&!fsSince)fsSince=Date.now();if(!on)fsSince=0;const fsx=document.querySelector(".adslot.fsx");
+ if(on){let b=act(anc)?anc:act(lb)&&lb.offsetParent!==null?lb:null;if(!b&&fsx&&fsx.isConnected&&Date.now()-fsSince>1200)b=fsx;if(b)want.set(b,"b")}
  document.querySelectorAll("[data-fs]").forEach(e=>{if(want.get(e)!==e.dataset.fs)e.removeAttribute("data-fs")});
  document.body.classList.toggle("fsmode",on);want.forEach((v,e)=>{if(e.dataset.fs!==v)e.dataset.fs=v});
+ if(want.has(fsx)&&!fsx.dataset.done)Ads.scan();
  const sz=(v,p)=>{const e=[...want].find(x=>x[1]==v);return e?e[0][p]+"px":"0px"};
  ps.style.setProperty("--fsl",sz("l","offsetWidth"));ps.style.setProperty("--fsr",sz("r","offsetWidth"));ps.style.setProperty("--fsh",sz("b","offsetHeight"))}
 function updateRot(){rot.hidden=!(inFs()&&!port&&touch&&innerHeight>innerWidth&&!rotOk&&!g.anyOrientation)}
@@ -58,7 +61,7 @@ function fit(){updateRot();if(inFs())return;
  ps.style.width=w+"px";ps.style.height=h+"px";$("pb").style.width=w+"px";
  gf.style.width=(port&&sr!=r)?Math.floor(h*r)+"px":"100%"}
 function sync(){const on=inFs();if(wasFs&&!on&&started)Ads.inter();wasFs=on;ps.classList.toggle("pfs",on);document.body.classList.toggle("noscroll",on);$("xfs").hidden=!pseudo;lockPage(on);
- if(on){Ads.scan();setTimeout(focusGame,80)}else{try{screen.orientation.unlock()}catch(e){}}layoutAds();requestAnimationFrame(fit)}
+ if(on){Ads.scan();Ads.kick();setTimeout(focusGame,80)}else{try{screen.orientation.unlock()}catch(e){}}layoutAds();requestAnimationFrame(fit)}
 function setPseudo(on){if(on===pseudo)return;pseudo=on;if(on)history.pushState({pfs:1},"");sync()}
 function exitPseudo(){if(history.state&&history.state.pfs)history.back();else setPseudo(false)}
 addEventListener("popstate",()=>{if(pseudo){pseudo=false;sync()}});
@@ -76,7 +79,7 @@ let t;const refit=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{fit(
 addEventListener("resize",refit);addEventListener("orientationchange",()=>setTimeout(fit,250));fit();
 $("sh").onclick=async()=>{try{if(navigator.share){await navigator.share({title:g.name,url:location.href});return}
  await navigator.clipboard.writeText(location.href);$("sh").textContent="Link copied!";setTimeout(()=>$("sh").textContent="Share",1600)}catch(e){}};
-$("go").onclick=()=>{if(started)return;started=true;LS.set("pg_recent",[g.id,...LS.get("pg_recent",[]).filter(x=>x!=g.id)].slice(0,12));$("go").hidden=true;$("ld").hidden=false;
+$("go").onclick=()=>{if(started)return;started=true;Ads.scan();Ads.kick();LS.set("pg_recent",[g.id,...LS.get("pg_recent",[]).filter(x=>x!=g.id)].slice(0,12));$("go").hidden=true;$("ld").hidden=false;
  enter();
  gf.onload=()=>{ov.remove();gameKeys();focusGame()};
  setTimeout(()=>{if(ov.isConnected)ov.remove()},25000);

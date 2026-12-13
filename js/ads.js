@@ -9,9 +9,11 @@ const Ads=(()=>{
  let res,busy=false;const ready=ADS.clid?new Promise(r=>res=r):null;
  if(ready){
   window.pgAdsCallbacks=window.pgAdsCallbacks||[];
-  window.pgAdsCallbacks.push(async()=>{try{await window.pgAds.init();res(true)}catch(e){res(false)}});
-  addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.async=true;s.onerror=()=>res(false);
-   s.src="https://playgama.com/ads/v0.3.js?clid="+encodeURIComponent(ADS.clid);document.head.append(s)},300))}
+  let it=0;const init=async()=>{try{await window.pgAds.init();res(true)}catch(e){if(++it<3)setTimeout(init,2000);else{console.warn("[ads] SDK init failed",e);res(false)}}};
+  window.pgAdsCallbacks.push(init);
+  let lt=0;const load=()=>{const s=document.createElement("script");s.async=true;s.onerror=()=>{s.remove();if(++lt<3)setTimeout(load,2000);else{console.warn("[ads] SDK script blocked or unreachable");res(false)}};
+   s.src="https://playgama.com/ads/v0.3.js?clid="+encodeURIComponent(ADS.clid);document.head.append(s)};
+  load()}
  const cool=()=>{try{return Date.now()-(+sessionStorage.getItem("pg_ad")||0)<ADS.cooldownSeconds*1000}catch(e){return false}};
  const show=(type,wait)=>new Promise(done=>{
   if(!ready||busy||window.__pgGameAdBusy||cool())return done();
@@ -20,6 +22,20 @@ const Ads=(()=>{
    const b=await window.pgAds.requestOutOfPageAd(type);
    b.addEventListener("ready",()=>{if(over)return;clearTimeout(t);t=setTimeout(fin,120000);try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}try{b.show()}catch(e){fin()}});
    b.addEventListener("closed",fin);b.addEventListener("empty",fin)}).catch(fin)});
+ const RETRY=[4000,10000,20000,40000,60000,90000];
+ const sizesFor=el=>{const k=el.dataset.ad,vp=k=="anchor"||k=="fsb",avail=vp?innerWidth:Math.min(innerWidth,(el.parentElement||document.body).clientWidth||innerWidth),wide=avail>=(vp?760:740);
+  return k=="rect"?[[300,250]]:k=="fsb"?(wide&&innerHeight>=520?[[728,90]]:[[320,50]]):wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]]};
+ const shown=el=>{el.classList.add("on");el.removeAttribute("data-wait");el.dataset.try=0;if(el.dataset.ad=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}};
+ const wait=(el,why)=>{const k=el.dataset.ad,n=(+el.dataset.try||0)+1;el.dataset.try=n;if(k=="anchor")document.body.classList.remove("anch");
+  if(n>RETRY.length){console.warn("[ads] giving up on slot:",k,why);el.remove();return}
+  console.warn("[ads] slot",k,"-",why,"- retry",n,"of",RETRY.length);el.dataset.wait=1;clearTimeout(el._rt);el._rt=setTimeout(()=>{if(el.isConnected)slot(el)},RETRY[n-1])};
+ const slot=el=>{if(!el.isConnected)return;clearTimeout(el._rt);el.removeAttribute("data-wait");el._last=Date.now();
+  if(!el.classList.contains("on"))[...el.children].forEach(c=>c.remove());const k=el.dataset.ad;
+  ready.then(async ok=>{if(!ok)return wait(el,"SDK unavailable");
+   try{const b=k=="video"?await window.pgAds.requestVideoPageAd({el:el.id,type:ADS.videoType})
+     :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:sizesFor(el),refresh:60});
+    b.addEventListener("empty",()=>{if(!el.classList.contains("on"))wait(el,"no ad returned")});b.addEventListener("rendered",()=>shown(el));
+    setTimeout(()=>{if(el.isConnected&&!el.dataset.wait&&el.children.length&&!el.classList.contains("on"))shown(el)},3000)}catch(e){wait(el,e)}})};
  return{
   preload(){if(ready)ready.then(ok=>{try{if(ok&&window.pgAds.preload)window.pgAds.preload()}catch(e){}})},
   preroll:()=>ADS.preroll?show("interstitial_preroll",6000):Promise.resolve(),
@@ -28,11 +44,8 @@ const Ads=(()=>{
   scan(){document.querySelectorAll(".adslot:not([data-done])").forEach((el,i)=>{
    if(!ready||!ADS.banners)return el.remove();
    if(!el.getClientRects().length)return;el.dataset.done=1;
-   el.id=el.id||"pgad"+Date.now()+i;const k=el.dataset.ad,wide=innerWidth>=760;
-   ready.then(async ok=>{if(!ok)return el.remove();
-    try{const b=k=="video"?await window.pgAds.requestVideoPageAd({el:el.id,type:ADS.videoType})
-     :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:k=="rect"?[[300,250]]:k=="fsb"?(wide&&innerHeight>=520?[[728,90]]:[[320,50]]):wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]],refresh:60});
-     b.addEventListener("empty",()=>{console.warn("[ads] no ad for slot:",k);el.remove();if(k=="anchor")document.body.classList.remove("anch")});b.addEventListener("rendered",()=>{el.classList.add("on");if(k=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}})}catch(e){console.warn("[ads] slot failed:",k,e);el.remove()}})})}
+   el.id=el.id||"pgad"+Date.now()+i;slot(el)})},
+  kick(){document.querySelectorAll(".adslot[data-wait]").forEach(el=>{if(Date.now()-(el._last||0)>3000)slot(el)})}
  }
 })();
 document.addEventListener("DOMContentLoaded",()=>Ads.scan());

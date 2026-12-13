@@ -165,3 +165,7 @@ body.fsmode #rail .adslot{visibility:hidden;pointer-events:none}
 body.fsmode #rail .adslot[data-fs]{visibility:visible;pointer-events:auto;position:fixed;top:50%;margin:0;transform:translateY(-50%);z-index:62;background:#05060f}
 body.fsmode #rail .adslot[data-fs=l]{left:0}
 body.fsmode #rail .adslot[data-fs=r]{right:0}}
+.adslot.fsx{display:none;min-height:66px}
+body.fsmode .adslot.fsx[data-fs=b]{display:flex}
+@media(min-width:760px) and (min-height:520px){.adslot.fsx{min-height:108px}}
+.adslot[data-wait]{min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
