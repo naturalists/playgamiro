@@ -22,15 +22,15 @@ app.innerHTML=`<div class="pstage${port?" portrait":""}" id="ps" style="--art:ur
 <div class="rot" id="rot" hidden><i class="ph"></i><p>Rotate your device for the best view</p><button class="btn ghost" id="rotx" type="button">Play anyway</button></div>
 <button class="xbtn" id="xfs" type="button" aria-label="Exit fullscreen" hidden>✕</button></div>
 <div class="pbar" id="pb"><div><h1>${esc(g.name)}</h1><a class="tag" href="games.html?cat=${encodeURIComponent(g.category)}">${esc(g.category)}</a></div><div class="acts">${savebtn(g)}<button class="btn ghost" id="sh" type="button">Share</button><button class="btn" id="fs" type="button">⛶ Fullscreen</button></div></div>
-<div class="adslot" data-ad="lb"></div>
-<div class="below"><div class="prose"><h2>About ${esc(g.name)}</h2><p>${esc(g.description)}</p></div><div class="adrow"><div class="adslot" data-ad="rect"></div><div class="adslot" data-ad="video"></div></div>${more.length?`<h2 class="mh">More games</h2><div class="mosaic">${more.map(x=>card(x)).join("")}</div>`:""}</div>`;
+<div class="adslot in" data-ad="lb"></div>
+<div class="below"><div class="prose"><h2>About ${esc(g.name)}</h2><p>${esc(g.description)}</p></div><div class="adrow"><div class="adslot in" data-ad="video"></div></div>${more.length?`<h2 class="mh">More games</h2><div class="mosaic">${more.map(x=>card(x)).join("")}</div>`:""}</div>`;
 Ads.scan();Ads.game(g.id);
 const ps=$("ps"),gf=$("gf"),ov=$("ov"),rot=$("rot");let pseudo=false,started=false,rotOk=false,wasFs=false;
 const realFs=()=>document.fullscreenElement===ps||document.webkitFullscreenElement===ps,inFs=()=>pseudo||realFs();
-function updateRot(){rot.hidden=!(inFs()&&!port&&touch&&innerHeight>innerWidth&&!rotOk)}
+function updateRot(){rot.hidden=!(inFs()&&!port&&touch&&innerHeight>innerWidth&&!rotOk&&!g.anyOrientation)}
 function fit(){updateRot();if(inFs())return;
  const col=app.clientWidth,top=ps.getBoundingClientRect().top+scrollY,pb=$("pb").offsetHeight+22;
- const availH=Math.max(240,innerHeight-top-pb-10),sr=port?(innerWidth<900?r:16/9):r;
+ const availH=Math.max(240,innerHeight-top-pb-10-(document.body.classList.contains("anch")?$("anchor").offsetHeight:0)),sr=port?(innerWidth<900?r:16/9):r;
  const w=Math.floor(Math.min(col,availH*sr)),h=Math.floor(w/sr);
  ps.style.width=w+"px";ps.style.height=h+"px";$("pb").style.width=w+"px";
  gf.style.width=(port&&sr!=r)?Math.floor(h*r)+"px":"100%"}

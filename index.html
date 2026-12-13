@@ -6,14 +6,13 @@
 <body><main class="wrap">
 <noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
 <section class="hero" id="hero" aria-live="polite"></section>
-<div class="adslot" data-ad="lb"></div>
+<div class="adslot in" data-ad="lb"></div>
 <div id="rec"></div>
 <div class="sec" id="allh" hidden><h2>More games</h2><a href="games.html">See all</a></div>
 <div class="mosaic" id="grid"></div>
-<div class="adslot" data-ad="lb"></div>
 <p class="soon" id="soon" hidden>More games are on the way. Check back soon.</p>
 <div id="more"></div>
-<div class="adslot" data-ad="lb"></div>
+<div class="adslot in" data-ad="lb"></div>
 </main><script src="js/site.js"></script><script src="js/ads.js"></script><script>loadGames().then(G=>{const el=$("hero");
 if(!G){el.outerHTML=fail;return}
 if(!G.length){el.outerHTML="<p>No games yet.</p>";return}

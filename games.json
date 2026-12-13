@@ -17,5 +17,34 @@
     "category": "Action",
     "ratio": "16:9",
     "badge": "New"
+  },
+  {
+    "name": "Deep Mine: Adventure",
+    "description": "Mine ore in a glowing cave, time your hits in the green zone, spend your gems in the shop and dig deeper. Hold left or right to move, click or press E to mine, or use touch.",
+    "cover": "covers/deep-mine-adventure.webp",
+    "iframe": "games/deep-mine-adventure/index.html",
+    "category": "Adventure",
+    "ratio": "16:9",
+    "anyOrientation": true,
+    "badge": "New"
+  },
+  {
+    "name": "Boulder Throw",
+    "description": "Time your throw in the green zone and launch a giant boulder as far as you can. Drink potions for a boost and explore new zones. Tap, click or press Space.",
+    "cover": "covers/boulder-throw.webp",
+    "iframe": "games/boulder-throw/index.html",
+    "category": "Arcade",
+    "ratio": "16:9",
+    "anyOrientation": true,
+    "badge": "New"
+  },
+  {
+    "name": "Star Blaster",
+    "description": "Slide left and right, blast the meteors, grab power-ups, charge your Nova and beat the Mother Rock boss. Move with the mouse, touch, arrow keys or A and D. Space fires the Nova.",
+    "cover": "covers/star-blaster.webp",
+    "iframe": "games/star-blaster/index.html",
+    "category": "Shooter",
+    "ratio": "2:3",
+    "badge": "New"
   }
 ]

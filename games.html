@@ -5,8 +5,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070918"><link rel="preconnect" href="https://playgama.com"><link rel="preload" href="fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css"></head>
 <body><main class="wrap">
 <noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
-<div class="adslot" data-ad="lb"></div><h1 class="ptitle" id="ttl">All games</h1>
-<div class="chips" id="chips"></div><div class="adslot" data-ad="lb"></div><div class="mosaic" id="grid"></div><div class="adslot" data-ad="lb"></div>
+<h1 class="ptitle" id="ttl">All games</h1>
+<div class="chips" id="chips"></div><div class="adslot in" data-ad="lb"></div><div class="mosaic" id="grid"></div><div class="adslot in" data-ad="lb"></div>
 </main><script src="js/site.js"></script><script src="js/ads.js"></script><script>let G=[],cat=qs.get("cat")||"All",q=(qs.get("q")||"").toLowerCase();
 function draw(){const cats=["All",...(favs().length||cat=="Favorites"?["Favorites"]:[]),...new Set(G.map(g=>g.category))];
 $("ttl").textContent=cat=="All"?"All games":cat=="Favorites"?"Your favorites":cat+" games";

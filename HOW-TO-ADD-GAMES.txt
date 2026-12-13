@@ -8,6 +8,7 @@ Add a game = add one block to games.json. Nothing else to edit.
     "category": "Arcade",                    optional - builds the sidebar categories and filters (default "Games")
     "ratio": "16:9",                         optional - game window shape, width:height (default 16:9). Portrait example: "5:8"
     "featured": true,                        optional - this game gets the big banner on the home page
+    "anyOrientation": true,                  optional - for games that fill any screen shape: skips the "rotate your device" prompt on phones
     "badge": "New"                           optional - small label on the tile (New, Hot, Top ...)
   }
 
