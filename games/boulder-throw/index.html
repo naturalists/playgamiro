@@ -6689,10 +6689,10 @@ document.addEventListener('pointerdown',function(e){if(isOpen&&!box.contains(e.t
 addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)setOpen(false)});
 addEventListener('resize',function(){if(!tray())setOpen(false);else if(isOpen)place()});
 document.body.appendChild(box);tick();setInterval(tick,500);(function loop(){syncHide(false);requestAnimationFrame(loop)})()}init()})();</script>
-<script>/* inf-mode v2: Tab (or INF button) = close ALL popups for real, teleport to training, start a fixed 100 s ad clock */
+<script>/* inf-mode v2: Tab (or INF button) = close ALL popups for real, teleport to training, start a fixed 50 s ad clock */
 (function(){
-var AD_EVERY=100000;
-var REWARDED_CHANCE=0.1;                   /* 10 % of the timed ads are rewarded ads, the rest are interstitials */                       /* one ad every 100 s, measured start-to-start */
+var AD_EVERY=50000;
+var REWARDED_CHANCE=0.1;                   /* 10 % of the timed ads are rewarded ads, the rest are interstitials */                       /* one ad every 50 s, measured start-to-start */
 var INF=window.__INF={on:false,pend:false,nextAd:0,ads:0,requested:0,missed:0,slot:0,run:0,rewarded:0,ticks:[],log:[]},btn=null,clock=0,worker=null,cd=0,firing=false,wrapped=false;
 var LAYERS='.ke-layer,.dg-overlay,.dl-overlay,.sp-layer,.ny-modal,.pb-got,.wh-layer';
 var XBTN='.ke-layer .x,.wh-layer .x,.pb-got .gbtn,.ny-modal .x,.ny-modal [aria-label="Close"],.dl-overlay .x,.dg-overlay .dg-go,.win .x';
@@ -6750,7 +6750,7 @@ function closeAll(g,done){
     },350);
   })();
 }
-/* ---- ads: ONLY the 100 s clock may fire an interstitial while INF is on ---- */
+/* ---- ads: ONLY the 50 s clock may fire an interstitial while INF is on ---- */
 function wrapPlatform(g){
   var p=g&&g.platform;if(!p||wrapped||typeof p.roundBreak!=='function')return;
   wrapped=true;var orig=p.roundBreak;
@@ -6813,7 +6813,7 @@ function leanAd(g){
   tr(function(){p.beforeAd&&p.beforeAd()});
   return p.pgShow('i').then(function(ok){tr(function(){p.afterAd&&p.afterAd()});return ok?'closed':'failed'}).catch(function(){return 'error'});
 }
-/* Deliver the ad for the current 100 s slot. First try = normal interstitial (with transition).
+/* Deliver the ad for the current 50 s slot. First try = normal interstitial (with transition).
    Every retry = leanAd(), which works like the FREE COINS button. Only ONE delivery runs at a time. */
 function deliver(g,fast){
   if(delivering){log('delivery already running');return}
