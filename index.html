@@ -2,19 +2,26 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free Online Games | Playgamiro</title><meta name="description" content="Play free HTML5 games in your browser. No downloads, no accounts.">
 <meta property="og:site_name" content="Playgamiro"><meta property="og:type" content="website"><meta property="og:title" content="Free Online Games | Playgamiro"><meta property="og:description" content="Play free HTML5 games in your browser. No downloads, no accounts."><meta property="og:image" content="https://playgamiro.pages.dev/img/og.jpg"><meta name="twitter:card" content="summary">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#131637"><link rel="preconnect" href="https://playgama.com"><link rel="stylesheet" href="css/style.css"></head>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070918"><link rel="preconnect" href="https://playgama.com"><link rel="preload" href="fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css"></head>
 <body><main class="wrap">
+<noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
 <section class="hero" id="hero" aria-live="polite"></section>
+<div class="adslot" data-ad="lb"></div>
+<div id="rec"></div>
 <div class="sec" id="allh" hidden><h2>More games</h2><a href="games.html">See all</a></div>
 <div class="mosaic" id="grid"></div>
+<div class="adslot" data-ad="lb"></div>
 <p class="soon" id="soon" hidden>More games are on the way. Check back soon.</p>
 <div id="more"></div>
+<div class="adslot" data-ad="lb"></div>
 </main><script src="js/site.js"></script><script src="js/ads.js"></script><script>loadGames().then(G=>{const el=$("hero");
 if(!G){el.outerHTML=fail;return}
 if(!G.length){el.outerHTML="<p>No games yet.</p>";return}
 const h=G.find(x=>x.featured)||G[0],rest=G.filter(x=>x!=h);
 el.style.setProperty("--art",`url(${encodeURI(h.cover)})`);
-el.innerHTML=`<img src="${esc(h.cover)}" alt="${esc(h.name)} cover art" width="400" height="400" fetchpriority="high"><div>${h.badge?`<span class="badge inl">${esc(h.badge)}</span>`:""}<a class="tag" href="games.html?cat=${encodeURIComponent(h.category)}">${esc(h.category)}</a><h1>${esc(h.name)}</h1><p class="lead">${esc(h.description)}</p><a class="btn big" href="play.html?game=${h.id}">▶ Play now</a></div>`;
+el.innerHTML=`<img src="${esc(h.cover)}" alt="${esc(h.name)} cover art" width="400" height="400" fetchpriority="high"><div>${h.badge?`<span class="badge inl">${esc(h.badge)}</span>`:""}<a class="tag" href="games.html?cat=${encodeURIComponent(h.category)}">${esc(h.category)}</a><h1>${esc(h.name)}</h1><p class="lead">${esc(h.description)}</p><div class="hbtn"><a class="btn big" href="play.html?game=${h.id}">▶ Play now</a>${savebtn(h)}</div></div>`;
+const row=(t,l)=>l.length?`<section><div class="sec"><h2>${t}</h2></div><div class="mosaic">${l.map(x=>card(x)).join("")}</div></section>`:"",byId=ids=>ids.map(i=>G.find(x=>x.id==i)).filter(Boolean);
+$("rec").innerHTML=row("Continue playing",byId(LS.get("pg_recent",[])).slice(0,6))+row("Your favorites",byId(favs()).slice(0,6));
 if(!rest.length){$("soon").hidden=false;return}
 if(G.length>8){$("more").innerHTML=[...new Set(G.map(g=>g.category))].map(c=>`<section><div class="sec"><h2>${esc(c)}</h2><a href="games.html?cat=${encodeURIComponent(c)}">See all</a></div><div class="mosaic">${G.filter(g=>g.category==c).map(g=>card(g)).join("")}</div></section>`).join("");return}
 $("allh").hidden=false;$("grid").innerHTML=rest.map(g=>card(g)).join("")})</script></body></html>

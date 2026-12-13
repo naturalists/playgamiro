@@ -14,3 +14,6 @@ Add a game = add one block to games.json. Nothing else to edit.
 Put a comma between blocks. Keep the straight quotes. The site must be opened through a web server or
 your host (browsers block games.json when index.html is opened straight from disk). To test locally: npx serve
 To host a game that is a folder of files, put the folder in games/ and point "iframe" at its index.html.
+
+Also add the new game page to sitemap.xml: https://YOUR-DOMAIN/play.html?game=<game-name-lowercase-with-dashes>
+Visitors can save favorites and see "Continue playing" automatically (stored in their browser).
