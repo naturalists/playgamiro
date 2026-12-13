@@ -4,6 +4,7 @@
    bannerType / videoType: your own banner type names from Playgama support. A wrong name only hides the slot. */
 const ADS={clid:"p_606842d0-4168-4aed-95f6-b87b395971a3",preroll:true,fullscreen:true,banners:true,cooldownSeconds:45,bannerType:"banner_1",videoType:"video_banner"};
 
+window.PG_ADS_CLID=ADS.clid;
 const Ads=(()=>{
  let res,busy=false;const ready=ADS.clid?new Promise(r=>res=r):null;
  if(ready){
@@ -13,13 +14,14 @@ const Ads=(()=>{
    s.src="https://playgama.com/ads/v0.3.js?clid="+encodeURIComponent(ADS.clid);document.head.append(s)},300))}
  const cool=()=>{try{return Date.now()-(+sessionStorage.getItem("pg_ad")||0)<ADS.cooldownSeconds*1000}catch(e){return false}};
  const show=(type,wait)=>new Promise(done=>{
-  if(!ready||busy||cool())return done();
-  busy=true;let over=false,t;const fin=()=>{if(over)return;over=true;busy=false;clearTimeout(t);done()};t=setTimeout(fin,wait);
+  if(!ready||busy||window.__pgGameAdBusy||cool())return done();
+  busy=window.__pgAdBusy=true;let over=false,t;const fin=()=>{if(over)return;over=true;busy=window.__pgAdBusy=false;clearTimeout(t);done()};t=setTimeout(fin,wait);
   ready.then(async ok=>{if(!ok||over)return fin();
    const b=await window.pgAds.requestOutOfPageAd(type);
    b.addEventListener("ready",()=>{if(over)return;clearTimeout(t);t=setTimeout(fin,120000);try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}try{b.show()}catch(e){fin()}});
    b.addEventListener("closed",fin);b.addEventListener("empty",fin)}).catch(fin)});
  return{
+  preload(){if(ready)ready.then(ok=>{try{if(ok&&window.pgAds.preload)window.pgAds.preload()}catch(e){}})},
   preroll:()=>ADS.preroll?show("interstitial_preroll",6000):Promise.resolve(),
   inter:(w=3500)=>ADS.fullscreen?show("interstitial",w):Promise.resolve(),
   game(id){if(ready)ready.then(ok=>{try{if(ok)window.pgAds.setGameId(id)}catch(e){}})},

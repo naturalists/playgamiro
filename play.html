@@ -24,7 +24,7 @@ app.innerHTML=`<div class="pstage${port?" portrait":""}" id="ps" style="--art:ur
 <div class="pbar" id="pb"><div><h1>${esc(g.name)}</h1><a class="tag" href="games.html?cat=${encodeURIComponent(g.category)}">${esc(g.category)}</a></div><div class="acts">${savebtn(g)}<button class="btn ghost" id="sh" type="button">Share</button><button class="btn" id="fs" type="button">⛶ Fullscreen</button></div></div>
 <div class="adslot in" data-ad="lb"></div>
 <div class="below"><div class="prose"><h2>About ${esc(g.name)}</h2><p>${esc(g.description)}</p></div><div class="adrow"><div class="adslot in" data-ad="video"></div></div>${more.length?`<h2 class="mh">More games</h2><div class="mosaic">${more.map(x=>card(x)).join("")}</div>`:""}</div>`;
-Ads.scan();Ads.game(g.id);
+Ads.scan();Ads.game(g.id);Ads.preload();
 const ps=$("ps"),gf=$("gf"),ov=$("ov"),rot=$("rot");let pseudo=false,started=false,rotOk=false,wasFs=false;
 const realFs=()=>document.fullscreenElement===ps||document.webkitFullscreenElement===ps,inFs=()=>pseudo||realFs();
 function updateRot(){rot.hidden=!(inFs()&&!port&&touch&&innerHeight>innerWidth&&!rotOk&&!g.anyOrientation)}
