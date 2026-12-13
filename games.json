@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Orbit Hop",
+    "description": "Tap and release to hop between orbiting planets. Collect stars, chain perfect hops, finish missions, unlock new ships and fly through eight colourful zones. Do not fall behind.",
+    "cover": "covers/orbit-hop.webp",
+    "iframe": "games/orbit-hop/index.html",
+    "category": "Arcade",
+    "ratio": "5:8",
+    "featured": true,
+    "badge": "New"
+  },
+  {
+    "name": "Dead Lights",
+    "description": "Top-down pixel-art zombie survival. Hold back the dark with your flashlight, grab new weapons, spend your coins in the shop and survive endless waves. WASD to move, mouse to aim and shoot, or use the two thumb sticks on a touch screen.",
+    "cover": "covers/dead-lights.webp",
+    "iframe": "games/dead-lights/index.html",
+    "category": "Action",
+    "ratio": "16:9",
+    "badge": "New"
+  }
+]

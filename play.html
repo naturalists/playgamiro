@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play | Playgamiro</title><meta name="description" content="Play free online games in your browser.">
+<meta property="og:site_name" content="Playgamiro"><meta property="og:type" content="website"><meta property="og:title" content="Play | Playgamiro"><meta property="og:description" content="Play free online games in your browser."><meta property="og:image" content="https://playgamiro.pages.dev/img/og.jpg"><meta name="twitter:card" content="summary">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#131637"><link rel="preconnect" href="https://playgama.com"><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="wrap">
+<div id="app"></div>
+</main><script src="js/site.js"></script><script src="js/ads.js"></script><script>loadGames().then(G=>{const app=$("app");
+if(!G){app.innerHTML=fail;return}
+const g=G.find(x=>x.id==qs.get("game"));
+if(!g){app.innerHTML=`<h1 class="ptitle">Game not found</h1><p class="lead">Pick another one from <a href="games.html">the games page</a>.</p>`;return}
+document.title=g.name+" - Play Free Online | Playgamiro";
+const m=/^(\d+):(\d+)$/.exec(g.ratio)||[0,16,9],r=m[1]/m[2],port=r<1.3;
+const more=G.filter(x=>x.id!=g.id).slice(0,8);
+app.innerHTML=`<div class="playgrid${more.length?"":" solo"}"><div class="pmain">
+<div class="pstage" id="ps" style="--art:url(${esc(encodeURI(g.cover))})">
+<iframe id="gf" title="${esc(g.name)}" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
+<div class="ov" id="ov"><img src="${esc(g.cover)}" alt="" width="400" height="400"><h2>${esc(g.name)}</h2><button class="btn big" id="go" type="button">▶ Play</button><p id="ld" hidden><i class="spin"></i> Loading…</p></div>
+<button class="btn ghost x" id="xfs" type="button" hidden>✕ Exit fullscreen</button></div>
+<p class="hint" id="rot" hidden>Tip: turn your phone sideways or tap Fullscreen for a bigger game.</p>
+<div class="pbar"><div><h1>${esc(g.name)}</h1><a class="tag" href="games.html?cat=${encodeURIComponent(g.category)}">${esc(g.category)}</a></div><div class="acts"><button class="btn ghost" id="sh" type="button">Share</button><button class="btn" id="fs" type="button">⛶ Fullscreen</button></div></div>
+<div class="prose"><h2>About ${esc(g.name)}</h2><p>${esc(g.description)}</p></div></div>
+${more.length?`<aside class="prail"><h2>More games</h2><div class="rail">${more.map(x=>card(x)).join("")}</div></aside>`:""}</div>`;
+const ps=$("ps"),gf=$("gf"),ov=$("ov");let pfs=false,started=false;
+function fit(){if(pfs)return;
+ const tall=innerHeight>innerWidth,narrow=innerWidth<860,colW=ps.parentElement.clientWidth;
+ const sr=port?(narrow&&tall?r:16/9):r;
+ const availH=Math.max(300,innerHeight-(narrow&&tall?64+56:64+26+104));
+ ps.style.aspectRatio=sr.toFixed(4);
+ ps.style.width=Math.min(colW,availH*sr).toFixed(0)+"px";
+ $("rot").hidden=!(!port&&narrow&&tall);
+ gf.style.width=(port&&sr!=r)?(r/sr*100).toFixed(2)+"%":"100%"}
+let t;const refit=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit)};
+addEventListener("resize",refit);addEventListener("orientationchange",()=>setTimeout(fit,250));fit();
+function setPfs(on){pfs=on;ps.classList.toggle("pfs",on);$("xfs").hidden=!on;document.body.classList.toggle("noscroll",on);if(on){ps.style.width="";ps.style.aspectRatio="";gf.style.width="100%"}else fit()}
+$("fs").onclick=()=>{const f=gf.requestFullscreen||gf.webkitRequestFullscreen;
+ if(f&&started){try{const p=f.call(gf);if(!port&&screen.orientation&&screen.orientation.lock&&matchMedia("(pointer:coarse)").matches)Promise.resolve(p).then(()=>screen.orientation.lock("landscape")).catch(()=>{});if(p&&p.catch)p.catch(()=>setPfs(true))}catch(e){setPfs(true)}}else setPfs(true)};
+$("xfs").onclick=()=>setPfs(false);
+addEventListener("keydown",e=>{if(e.key=="Escape"&&pfs)setPfs(false)});
+$("sh").onclick=async()=>{try{if(navigator.share){await navigator.share({title:g.name,url:location.href});return}
+ await navigator.clipboard.writeText(location.href);$("sh").textContent="Link copied!";setTimeout(()=>$("sh").textContent="Share",1600)}catch(e){}};
+$("go").onclick=()=>{if(started)return;started=true;$("go").hidden=true;$("ld").hidden=false;
+ gf.onload=()=>{ov.remove();gf.focus()};
+ setTimeout(()=>{if(ov.isConnected)ov.remove()},25000);
+ Ads.preroll().then(()=>{gf.hidden=false;gf.src=g.iframe})}})</script></body></html>

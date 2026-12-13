@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All Games | Playgamiro</title><meta name="description" content="Browse every free browser game on Playgamiro.">
+<meta property="og:site_name" content="Playgamiro"><meta property="og:type" content="website"><meta property="og:title" content="All Games | Playgamiro"><meta property="og:description" content="Browse every free browser game on Playgamiro."><meta property="og:image" content="https://playgamiro.pages.dev/img/og.jpg"><meta name="twitter:card" content="summary">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#131637"><link rel="preconnect" href="https://playgama.com"><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="wrap">
+<h1 class="ptitle" id="ttl">All games</h1>
+<div class="chips" id="chips"></div><div class="mosaic" id="grid"></div>
+</main><script src="js/site.js"></script><script src="js/ads.js"></script><script>let G=[],cat=qs.get("cat")||"All",q=(qs.get("q")||"").toLowerCase();
+function draw(){const cats=["All",...new Set(G.map(g=>g.category))];
+$("ttl").textContent=cat=="All"?"All games":cat+" games";
+$("chips").innerHTML=cats.map(c=>`<button class="chip${c==cat?" on":""}">${esc(c)}</button>`).join("");
+$("grid").innerHTML=G.filter(g=>(cat=="All"||g.category==cat)&&g.name.toLowerCase().includes(q)).map(g=>card(g)).join("")||"<p>No games match that search.</p>"}
+$("chips").onclick=e=>{if(e.target.classList.contains("chip")){cat=e.target.textContent;history.replaceState(null,"",cat=="All"?"games.html":"games.html?cat="+encodeURIComponent(cat));draw()}};
+$("gs").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
+$("sf").onsubmit=e=>e.preventDefault();
+loadGames().then(g=>{if(!g){$("grid").outerHTML=fail;return}G=g;draw()})</script></body></html>

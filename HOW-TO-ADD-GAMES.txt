@@ -1,0 +1,16 @@
+Add a game = add one block to games.json. Nothing else to edit.
+
+  {
+    "name": "My Game",                       required - shown on the tile and play page
+    "description": "One or two sentences.",  required
+    "cover": "covers/my-game.webp",          required - ONE square image, 800x800 (webp, jpg, png). Keep it under ~150 KB
+    "iframe": "https://example.com/game/",   required - the game URL, or a local file like games/my-game/index.html
+    "category": "Arcade",                    optional - builds the sidebar categories and filters (default "Games")
+    "ratio": "16:9",                         optional - game window shape, width:height (default 16:9). Portrait example: "5:8"
+    "featured": true,                        optional - this game gets the big banner on the home page
+    "badge": "New"                           optional - small label on the tile (New, Hot, Top ...)
+  }
+
+Put a comma between blocks. Keep the straight quotes. The site must be opened through a web server or
+your host (browsers block games.json when index.html is opened straight from disk). To test locally: npx serve
+To host a game that is a folder of files, put the folder in games/ and point "iframe" at its index.html.
