@@ -99,7 +99,7 @@ li i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
       <div class="quests" id="mq"></div>
       <div id="skins"></div>
       <p id="record"></p>
-      <p style="opacity:.55;font-size:11px">TAB or a 3-finger tap, any time, for ∞ infinite mode</p>
+      <p style="opacity:.55;font-size:11px">I or a 3-finger tap, any time, for ∞ infinite mode</p>
     </div>
   </section>
 
@@ -218,7 +218,7 @@ function runAd(done){
 }
 
 
-/* ---------- INF mode: TAB anywhere. No deaths, 1 ad / 100 s (10% rewarded), no popups ---------- */
+/* ---------- INF mode: I anywhere. No deaths, 1 ad / 100 s (10% rewarded), no popups ---------- */
 const INF_GAP = 100, INF_RETRY = 5, INF_REWARD = 10, INF_REWARD_CHANCE = .1;
 let inf = false, epoch = 0, nextAdAt = 0, slotRewarded = false, nextBank = 0;
 function bankInf(){
@@ -280,7 +280,7 @@ function infUI(){
   hud();
 }
 function enterInf(){ return; /* disabled on this site: timer-driven ads */
-  if (inf) return;                    // already in INF: TAB does nothing
+  if (inf) return;                    // already in INF: I does nothing
   inf = true; epoch++;
   audio();
   if (state === 'play' || state === 'paused') {   // teleport mid-run, keep the run going
@@ -848,7 +848,7 @@ $('mute').onclick = e => { save.muted = !save.muted; persist(); muteLabel(); e.c
 cv.addEventListener('pointerdown', e => { e.preventDefault(); window.focus(); hop(); });
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => {
-  if (e.code === 'Tab' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) enterInf(); }
+  if (e.code === 'KeyI') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) enterInf(); }
 }, true);
 /* Phone: tap with 3 fingers anywhere (over HUD and menus too) = INF mode. No button. */
 addEventListener('touchstart', e => {

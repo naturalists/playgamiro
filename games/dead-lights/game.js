@@ -56,7 +56,7 @@ function infOn(){return; /* disabled on this site: timer-driven ads */
   INF=true;infN=0;infIFail=0;infBusy=0;infNext=Date.now();infMsgT=4;snd.buy();
   if(mode==='revive'){P.hp=P.max;mode='play';mouse.down=false;msg('gameplay_started')}
   else if(mode==='menu'||mode==='over'||(mode==='bank'&&(bankBack==='menu'||bankBack==='over')))begin();
-  /* show an ad the moment TAB is pressed (still inside the keydown gesture); infAdEv then restarts the 50s timer from when it shows, and infTick retries every 5s if it fails */
+  /* show an ad the moment I is pressed (still inside the keydown gesture); infAdEv then restarts the 50s timer from when it shows, and infTick retries every 5s if it fails */
   infTick();
 }
 function infLeave(){
@@ -492,9 +492,9 @@ const keys={};let mouse={x:W/2,y:H/2,down:false,seen:false};
 const touches=new Map(),stickL={on:false,x:0,y:0,dx:0,dy:0},stickR={on:false,x:0,y:0,dx:0,dy:0};let touchMode=false;
 addEventListener('keydown',e=>{
   const c=e.code;
-  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(c))e.preventDefault();
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(c))e.preventDefault();/* Tab is reserved by the portal and no longer triggers INF */
   keys[c]=1;audio();
-  if(c==='Tab'){infOn();return}
+  if(c==='KeyI'){infOn();return}
   if(mode==='menu'){if(c==='Enter'||c==='Space')begin();else if(c==='KeyB')openBank('menu');else if(c==='ArrowLeft')setMap(-1);else if(c==='ArrowRight')setMap(1)}
   else if(mode==='over'&&overT>.7){if(c==='Enter'||c==='Space')begin();else if(c==='KeyB')openBank('over');else if(c==='ArrowLeft')setMap(-1);else if(c==='ArrowRight')setMap(1)}
   else if(mode==='shop')shopKey(c);
@@ -1047,7 +1047,7 @@ function menu(){
   txt('WASD MOVE  -  MOUSE AIM + SHOOT  -  1-5 WEAPONS  -  E SENTRY  -  P PAUSE  -  M MUTE',W/2,440,11,'#9fb09f');
   txt('KILL ZOMBIES FOR COINS  -  SPEND THEM IN THE BLACK MARKET BETWEEN WAVES',W/2,462,11,'#ffd25a');
   txt('TOUCH: LEFT STICK MOVES, RIGHT STICK AIMS + SHOOTS',W/2,484,11,'#9fb09f');
-  txt('TAB: INF MODE  -  CAN\'T DIE, 1 AD / 50S',W/2,506,10,'#7ab8f8');
+  txt('I: INF MODE  -  CAN\'T DIE, 1 AD / 50S',W/2,506,10,'#7ab8f8');
   muteBtn();
 }
 function setMap(d){MI=(MI+d+MAPS.length)%MAPS.length;try{localStorage.setItem('dl-map',MI)}catch(e){}snd.tab();genWorld();if(mode==='menu')menuInit()}
