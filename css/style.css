@@ -159,7 +159,7 @@ html{scroll-behavior:smooth;color-scheme:dark}
 body.anch{padding-bottom:110px}
 /* fullscreen play: the page's own ad slots (side rail + bottom anchor) are re-placed around the game, never re-created */
 body.fsmode .adslot[data-fs=b],body.fsmode #anchor[data-fs=b]{position:fixed;left:0;right:0;bottom:0;z-index:62;margin:0;max-width:none;background:#05060f;padding-bottom:max(4px,env(safe-area-inset-bottom))}
-@media(min-width:1200px) and (min-height:620px){
+@media(min-width:1180px) and (min-height:620px){
 body.fsmode #rail{z-index:62;pointer-events:none}
 body.fsmode #rail .adslot{visibility:hidden;pointer-events:none}
 body.fsmode #rail .adslot[data-fs]{visibility:visible;pointer-events:auto;position:fixed;top:50%;margin:0;transform:translateY(-50%);z-index:62;background:#05060f}
@@ -169,3 +169,14 @@ body.fsmode #rail .adslot[data-fs=r]{right:0}}
 body.fsmode .adslot.fsx[data-fs=b]{display:flex}
 @media(min-width:760px) and (min-height:520px){.adslot.fsx{min-height:108px}}
 .adslot[data-wait]{min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
+
+/* slim side banners for windows too narrow for the 300px rail (desktop only) */
+.adslot.sky{display:none}
+@media(min-width:760px) and (max-width:1179.98px) and (min-height:480px) and (pointer:fine){
+.adslot.sky{display:flex;position:fixed;top:var(--hh);margin:0;max-width:none;z-index:20}
+.adslot.sky.l{left:0}.adslot.sky.r{right:0}
+body.skyl .col{padding-left:128px}body.skyr .col{padding-right:128px}
+body.fsmode .adslot.sky{top:calc(50% - 54px);transform:translateY(-50%);z-index:62;background:#05060f}
+body.fsmode .adslot.sky:not([data-fs]){visibility:hidden}}
+@media(min-width:901px) and (max-width:1179.98px){.adslot.sky.l{left:var(--sw,240px)}body.fsmode .adslot.sky.l{left:0}}
+@media(min-width:1000px) and (max-width:1179.98px) and (min-height:790px){body.skyl .col{padding-left:168px}body.skyr .col{padding-right:168px}}

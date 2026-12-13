@@ -23,7 +23,10 @@ const Ads=(()=>{
    b.addEventListener("ready",()=>{if(over)return;clearTimeout(t);t=setTimeout(fin,120000);try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}try{b.show()}catch(e){fin()}});
    b.addEventListener("closed",fin);b.addEventListener("empty",fin)}).catch(fin)});
  const RETRY=[4000,10000,20000,40000,60000,90000];
- const sizesFor=el=>{const k=el.dataset.ad,vp=k=="anchor"||k=="fsb",avail=vp?innerWidth:Math.min(innerWidth,(el.parentElement||document.body).clientWidth||innerWidth),wide=avail>=(vp?760:740);
+ const sizesFor=el=>{const k=el.dataset.ad;
+  if(k=="sky"){const s=innerHeight<790?[[120,240]]:innerWidth>=1000?[[160,600],[120,600]]:[[120,600]];
+   el.style.width=s[0][0]+"px";el.style.height=(s[0][1]+16)+"px";return s}
+  const vp=k=="anchor"||k=="fsb",avail=vp?innerWidth:Math.min(innerWidth,(el.parentElement||document.body).clientWidth||innerWidth),wide=avail>=(vp?760:740);
   return k=="rect"?[[300,250]]:k=="fsb"?(wide&&innerHeight>=520?[[728,90]]:[[320,50]]):wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]]};
  const shown=el=>{el.classList.add("on");el.removeAttribute("data-wait");el.dataset.try=0;if(el.dataset.ad=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}};
  const wait=(el,why)=>{const k=el.dataset.ad,n=(+el.dataset.try||0)+1;el.dataset.try=n;if(k=="anchor")document.body.classList.remove("anch");
