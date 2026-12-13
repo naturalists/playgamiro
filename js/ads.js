@@ -23,13 +23,15 @@ const Ads=(()=>{
   preroll:()=>ADS.preroll?show("interstitial_preroll",6000):Promise.resolve(),
   inter:(w=3500)=>ADS.fullscreen?show("interstitial",w):Promise.resolve(),
   game(id){if(ready)ready.then(ok=>{try{if(ok)window.pgAds.setGameId(id)}catch(e){}})},
-  scan(){document.querySelectorAll(".adslot:not([data-done])").forEach((el,i)=>{el.dataset.done=1;
-   if(!ready||!ADS.banners||!el.getClientRects().length)return el.remove();
+  scan(){document.querySelectorAll(".adslot:not([data-done])").forEach((el,i)=>{
+   if(!ready||!ADS.banners)return el.remove();
+   if(!el.getClientRects().length)return;el.dataset.done=1;
    el.id=el.id||"pgad"+Date.now()+i;const k=el.dataset.ad,wide=innerWidth>=760;
    ready.then(async ok=>{if(!ok)return el.remove();
     try{const b=k=="video"?await window.pgAds.requestVideoPageAd({el:el.id,type:ADS.videoType})
      :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:k=="rect"?[[300,250]]:wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]],refresh:60});
-     b.addEventListener("empty",()=>{el.remove();if(k=="anchor")document.body.classList.remove("anch")});b.addEventListener("rendered",()=>{el.classList.add("on");if(k=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}})}catch(e){el.remove()}})})}
+     b.addEventListener("empty",()=>{console.warn("[ads] no ad for slot:",k);el.remove();if(k=="anchor")document.body.classList.remove("anch")});b.addEventListener("rendered",()=>{el.classList.add("on");if(k=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}})}catch(e){console.warn("[ads] slot failed:",k,e);el.remove()}})})}
  }
 })();
 document.addEventListener("DOMContentLoaded",()=>Ads.scan());
+let _rt;addEventListener("resize",()=>{clearTimeout(_rt);_rt=setTimeout(()=>Ads.scan(),400)});
