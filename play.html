@@ -6,7 +6,7 @@
 <body><main class="wrap">
 <noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
 <div id="app"></div>
-</main><script src="js/site.js"></script><script src="js/ads.js?v=2"></script><script>loadGames().then(G=>{const app=$("app");
+</main><script src="js/site.js"></script><script src="js/ads.js?v=3"></script><script>loadGames().then(G=>{const app=$("app");
 if(!G){app.innerHTML=fail;return}
 const g=G.find(x=>x.id==qs.get("game"));
 if(!g){app.innerHTML=`<h1 class="ptitle">Game not found</h1><p class="lead">Pick another one from <a href="games.html">the games page</a>.</p>`;return}

@@ -2,7 +2,7 @@
    clid: your Client ID.  cooldownSeconds: minimum gap between two full-screen ads for one visitor.
    preroll: ad after pressing Play.  fullscreen: ad when entering or leaving fullscreen.  banners: in-page banner slots.
    bannerType / videoType: your own banner type names from Playgama support. A wrong name only hides the slot. */
-const ADS={clid:"p_606842d0-4168-4aed-95f6-b87b395971a3",preroll:true,fullscreen:true,banners:true,cooldownSeconds:45,bannerType:"banner_1",videoType:"video_banner"};
+const ADS={clid:"p_606842d0-4168-4aed-95f6-b87b395971a3",preroll:false,fullscreen:true,banners:true,cooldownSeconds:45,bannerType:"banner_1",videoType:"video_banner"};
 
 window.PG_ADS_CLID=ADS.clid;
 const Ads=(()=>{
