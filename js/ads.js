@@ -31,7 +31,7 @@ const Ads=(()=>{
    el.id=el.id||"pgad"+Date.now()+i;const k=el.dataset.ad,wide=innerWidth>=760;
    ready.then(async ok=>{if(!ok)return el.remove();
     try{const b=k=="video"?await window.pgAds.requestVideoPageAd({el:el.id,type:ADS.videoType})
-     :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:k=="rect"?[[300,250]]:wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]],refresh:60});
+     :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:k=="rect"?[[300,250]]:k=="fsb"?(wide&&innerHeight>=520?[[728,90]]:[[320,50]]):wide?[[728,90]]:k=="anchor"?[[320,50]]:[[320,100],[320,50]],refresh:60});
      b.addEventListener("empty",()=>{console.warn("[ads] no ad for slot:",k);el.remove();if(k=="anchor")document.body.classList.remove("anch")});b.addEventListener("rendered",()=>{el.classList.add("on");if(k=="anchor"){document.body.classList.add("anch");dispatchEvent(new Event("resize"))}})}catch(e){console.warn("[ads] slot failed:",k,e);el.remove()}})})}
  }
 })();

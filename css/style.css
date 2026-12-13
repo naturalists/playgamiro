@@ -80,9 +80,12 @@ main{flex:1;width:100%;max-width:1500px;padding:26px max(clamp(16px,3vw,36px),en
 .pstage{position:relative;isolation:isolate;overflow:hidden;margin:0 auto;border-radius:16px;background:#02030a;touch-action:none;overscroll-behavior:contain;box-shadow:0 0 0 1px #19e3ff55,0 0 60px #19e3ff1f,0 0 120px #8a5cff1f,0 24px 60px #000c}
 .pstage::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--art) center/cover;filter:blur(30px) brightness(.4) saturate(1.4)}
 .pstage iframe{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;border:0;display:block;overflow:hidden;background:#05060f;touch-action:none}
-.pstage.pfs{position:fixed;inset:0;z-index:60;width:100%!important;height:100vh!important;height:100dvh!important;border-radius:0;margin:0;box-shadow:none}
-.pstage.pfs iframe{width:100%!important}
-.pstage.portrait.pfs iframe{width:min(100%,calc(100vh*var(--gr)))!important;width:min(100%,calc(100dvh*var(--gr)))!important}
+.pstage.pfs{position:fixed;inset:0;z-index:60;width:100%!important;height:100vh!important;height:100dvh!important;border-radius:0;margin:0;box-shadow:none;cursor:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.pstage.pfs iframe{width:100%!important;height:calc(100% - var(--fsh,0px))}
+.pstage.portrait.pfs iframe{width:min(100%,calc((100vh - var(--fsh,0px))*var(--gr)))!important;width:min(100%,calc((100dvh - var(--fsh,0px))*var(--gr)))!important}
+.fsb{display:none;position:absolute;left:0;right:0;bottom:0;z-index:4;margin:0;padding-top:14px;padding-bottom:env(safe-area-inset-bottom);background:#05060f;cursor:auto;touch-action:manipulation}
+.pfs .fsb{display:flex}
+.fsb:not(.on){opacity:0;pointer-events:none}
 .ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;background:#05060f66}
 .ov img{height:min(46%,240px);width:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 0 0 1px #ffffff33,0 0 44px #19e3ff44,0 14px 40px #000b}
 .ov h2{font-size:clamp(1rem,2.6vw,1.6rem);text-transform:uppercase;letter-spacing:.08em}
