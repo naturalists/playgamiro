@@ -1,4 +1,4 @@
-const V="pg-v12",PRE=["/css/style.css","/js/site.js","/js/ads.js","/games.json","/img/logo.svg","/fonts/orbitron-700.woff2","/fonts/orbitron-900.woff2"];
+const V="pg-v13",PRE=["/css/style.css","/js/site.js","/js/log.js","/js/ads.js","/games.json","/img/logo.svg","/fonts/orbitron-700.woff2","/fonts/orbitron-900.woff2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!="GET"||u.origin!=location.origin||r.headers.has("range"))return;

@@ -11,13 +11,13 @@
  function sdk(){return ready||(ready=new Promise(function(res){
   window.pgAdsCallbacks=window.pgAdsCallbacks||[];
   window.pgAdsCallbacks.push(function(){Promise.resolve(window.pgAds.init()).then(function(){res(true)},function(){res(false)})});
-  var s=document.createElement("script");s.async=true;s.onerror=function(){res(false)};
+  var s=document.createElement("script");s.async=true;s.onerror=function(){console.warn("[game-ads] SDK script blocked or unreachable");res(false)};
   s.src="https://playgama.com/ads/v0.3.js?clid="+encodeURIComponent(CLID);document.head.appendChild(s)}))}
  function cool(){try{return Date.now()-(+sessionStorage.getItem(KEY)||0)<COOL}catch(e){return false}}
  function mark(){try{sessionStorage.setItem(KEY,Date.now())}catch(e){}}
  function pbusy(){try{return !!(window.parent!==window&&window.parent.__pgAdBusy)}catch(e){return false}}
  function pset(v){try{if(window.parent!==window)window.parent.__pgGameAdBusy=v}catch(e){}}
- function emit(k,st){setTimeout(function(){(L[EV[k]]||[]).slice().forEach(function(f){try{f(st)}catch(e){console.error(e)}})},0)}
+ function emit(k,st){console.log("[game-ads]",k==="r"?"rewarded":"interstitial",st);setTimeout(function(){(L[EV[k]]||[]).slice().forEach(function(f){try{f(st)}catch(e){console.error(e)}})},0)}
  function run(k){
   if(busy||pbusy()||(k==="i"&&cool())){emit(k,"failed");return}
   busy=true;pset(true);var fin=false,t;

@@ -2,26 +2,28 @@
    clid: your Client ID.  cooldownSeconds: minimum gap between two full-screen ads for one visitor.
    preroll: ad after pressing Play.  fullscreen: ad when entering or leaving fullscreen.  banners: in-page banner slots.
    bannerType / videoType: your own banner type names from Playgama support. A wrong name only hides the slot. */
-const ADS={clid:"p_606842d0-4168-4aed-95f6-b87b395971a3",preroll:false,fullscreen:true,banners:true,cooldownSeconds:45,bannerType:"banner_1",videoType:"video_banner"};
+const ADS={clid:"p_606842d0-4168-4aed-95f6-b87b395971a3",preroll:true,fullscreen:true,banners:true,cooldownSeconds:45,bannerType:"banner_1",videoType:"video_banner"};
 
 window.PG_ADS_CLID=ADS.clid;
 const Ads=(()=>{
  let res,busy=false;const ready=ADS.clid?new Promise(r=>res=r):null;
  if(ready){
   window.pgAdsCallbacks=window.pgAdsCallbacks||[];
-  let it=0;const init=async()=>{try{await window.pgAds.init();res(true)}catch(e){if(++it<3)setTimeout(init,2000);else{console.warn("[ads] SDK init failed",e);res(false)}}};
+  let it=0;const init=async()=>{try{await window.pgAds.init();console.log("[ads] SDK ready");res(true)}catch(e){if(++it<3)setTimeout(init,2000);else{console.warn("[ads] SDK init failed",e);res(false)}}};
   window.pgAdsCallbacks.push(init);
   let lt=0;const load=()=>{const s=document.createElement("script");s.async=true;s.onerror=()=>{s.remove();if(++lt<3)setTimeout(load,2000);else{console.warn("[ads] SDK script blocked or unreachable");res(false)}};
    s.src="https://playgama.com/ads/v0.3.js?clid="+encodeURIComponent(ADS.clid);document.head.append(s)};
   load()}
  const cool=()=>{try{return Date.now()-(+sessionStorage.getItem("pg_ad")||0)<ADS.cooldownSeconds*1000}catch(e){return false}};
  const show=(type,wait)=>new Promise(done=>{
-  if(!ready||busy||window.__pgGameAdBusy||cool())return done();
-  busy=window.__pgAdBusy=true;let over=false,t;const fin=()=>{if(over)return;over=true;busy=window.__pgAdBusy=false;clearTimeout(t);done()};t=setTimeout(fin,wait);
+  const why=!ready?"no client ID":busy||window.__pgGameAdBusy?"another ad is running":cool()?"cooldown":"";
+  if(why){console.log("[ads]",type,"skipped:",why);return done()}
+  console.log("[ads]",type,"requested");
+  busy=window.__pgAdBusy=true;let over=false,t;const fin=()=>{if(over)return;over=true;busy=window.__pgAdBusy=false;clearTimeout(t);done()};const late=()=>{console.warn("[ads]",type,"timed out");fin()};t=setTimeout(late,wait);
   ready.then(async ok=>{if(!ok||over)return fin();
    const b=await window.pgAds.requestOutOfPageAd(type);
-   b.addEventListener("ready",()=>{if(over)return;clearTimeout(t);t=setTimeout(fin,120000);try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}try{b.show()}catch(e){fin()}});
-   b.addEventListener("closed",fin);b.addEventListener("empty",fin)}).catch(fin)});
+   b.addEventListener("ready",()=>{if(over)return;console.log("[ads]",type,"showing");clearTimeout(t);t=setTimeout(fin,120000);try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}try{b.show()}catch(e){console.warn("[ads]",type,"show failed",e);fin()}});
+   b.addEventListener("closed",()=>{console.log("[ads]",type,"closed");fin()});b.addEventListener("empty",()=>{console.warn("[ads]",type,"empty: no ad available");fin()})}).catch(e=>{console.warn("[ads]",type,"request failed",e);fin()})});
  const RETRY=[4000,10000,20000,40000,60000,90000];
  const sizesFor=el=>{const k=el.dataset.ad;
   if(k=="sky"){const s=innerHeight<790?[[120,240]]:innerWidth>=1000?[[160,600],[120,600]]:[[120,600]];

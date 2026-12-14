@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><script src="js/log.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Play | Playgamiro</title><meta name="description" content="Play free online games in your browser.">
 <meta property="og:site_name" content="Playgamiro"><meta property="og:type" content="website"><meta property="og:title" content="Play | Playgamiro"><meta property="og:description" content="Play free online games in your browser."><meta property="og:image" content="https://playgamiro.pages.dev/img/og.jpg"><meta name="twitter:card" content="summary">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070918"><link rel="preconnect" href="https://playgama.com"><link rel="preconnect" href="https://bridge.playgama.com"><link rel="preload" href="fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css?v=2"></head>
 <body><main class="wrap">
 <noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
 <div id="app"></div>
-</main><script src="js/site.js"></script><script src="js/ads.js?v=3"></script><script>loadGames().then(G=>{const app=$("app");
+</main><script src="js/site.js"></script><script src="js/ads.js?v=4"></script><script>loadGames().then(G=>{const app=$("app");
 if(!G){app.innerHTML=fail;return}
 const g=G.find(x=>x.id==qs.get("game"));
 if(!g){app.innerHTML=`<h1 class="ptitle">Game not found</h1><p class="lead">Pick another one from <a href="games.html">the games page</a>.</p>`;return}
