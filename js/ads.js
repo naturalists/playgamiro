@@ -16,7 +16,7 @@ const Ads=(()=>{
   load()}
  const cool=()=>{try{return Date.now()-(+sessionStorage.getItem("pg_ad")||0)<ADS.cooldownSeconds*1000}catch(e){return false}};
  const show=(type,wait)=>new Promise(done=>{
-  const why=!ready?"no client ID":busy||window.__pgGameAdBusy?"another ad is running":cool()?"cooldown":"";
+  const why=!ready?"no client ID":busy?"another ad is running":cool()?"cooldown":"";
   if(why){console.log("[ads]",type,"skipped:",why);return done()}
   console.log("[ads]",type,"requested");
   busy=window.__pgAdBusy=true;let over=false,t;const fin=()=>{if(over)return;over=true;busy=window.__pgAdBusy=false;clearTimeout(t);done()};const late=()=>{console.warn("[ads]",type,"timed out");fin()};t=setTimeout(late,wait);
@@ -41,7 +41,24 @@ const Ads=(()=>{
      :await window.pgAds.requestPageAd({el:el.id,type:ADS.bannerType,sizes:sizesFor(el),refresh:60});
     b.addEventListener("empty",()=>{if(!el.classList.contains("on"))wait(el,"no ad returned")});b.addEventListener("rendered",()=>shown(el));
     setTimeout(()=>{if(el.isConnected&&!el.dataset.wait&&el.children.length&&!el.classList.contains("on"))shown(el)},3000)}catch(e){wait(el,e)}})};
+ const mark=()=>{try{sessionStorage.setItem("pg_ad",Date.now())}catch(e){}};
+ const gameAd=(kind,cb)=>{
+  const type=kind=="r"?"rewarded":"interstitial";
+  const why=!ready?"no client ID":busy?"another ad is running":kind=="i"&&cool()?"cooldown":"";
+  if(why){console.log("[ads] game",type,"skipped:",why);return cb("failed")}
+  console.log("[ads] game",type,"requested");
+  busy=window.__pgAdBusy=true;let over=false,t;
+  const fin=st=>{if(over)return;over=true;busy=window.__pgAdBusy=false;clearTimeout(t);cb(st)};
+  cb("loading");t=setTimeout(()=>fin("failed"),8000);
+  ready.then(async ok=>{if(!ok||over)return fin("failed");
+   const b=await window.pgAds.requestOutOfPageAd(type);
+   b.addEventListener("ready",()=>{if(over)return;console.log("[ads] game",type,"showing");clearTimeout(t);t=setTimeout(()=>fin("closed"),120000);mark();try{b.show()}catch(e){return fin("failed")}cb("opened")});
+   if(kind=="r")b.addEventListener("rewarded",()=>{if(!over)cb("rewarded")});
+   b.addEventListener("closed",()=>fin("closed"));
+   b.addEventListener("empty",()=>{console.warn("[ads] game",type,"empty: no ad available");fin("failed")})}).catch(e=>{console.warn("[ads] game",type,"request failed",e);fin("failed")})};
  return{
+  sdk:()=>ready||Promise.resolve(false),
+  gameAd,
   preload(){if(ready)ready.then(ok=>{try{if(ok&&window.pgAds.preload)window.pgAds.preload()}catch(e){}})},
   preroll:()=>ADS.preroll?show("interstitial_preroll",6000):Promise.resolve(),
   inter:(w=3500)=>ADS.fullscreen?show("interstitial",w):Promise.resolve(),

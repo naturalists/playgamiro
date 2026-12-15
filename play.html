@@ -6,7 +6,7 @@
 <body><main class="wrap">
 <noscript><p class="soon">Playgamiro needs JavaScript to list and run games.</p></noscript>
 <div id="app"></div>
-</main><script src="js/site.js"></script><script src="js/ads.js?v=4"></script><script>loadGames().then(G=>{const app=$("app");
+</main><script src="js/site.js"></script><script src="js/ads.js?v=5"></script><script>loadGames().then(G=>{const app=$("app");
 if(!G){app.innerHTML=fail;return}
 const g=G.find(x=>x.id==qs.get("game"));
 if(!g){app.innerHTML=`<h1 class="ptitle">Game not found</h1><p class="lead">Pick another one from <a href="games.html">the games page</a>.</p>`;return}
@@ -28,12 +28,16 @@ Ads.scan();Ads.game(g.id);Ads.preload();
 const ps=$("ps"),gf=$("gf"),ov=$("ov"),rot=$("rot");let pseudo=false,started=false,rotOk=false,wasFs=false;
 const realFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),inFs=()=>pseudo||realFs();
 const TXT=/INPUT|TEXTAREA|SELECT/,BLK=new Set([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Home","End","Alt","F1","F3","F6","F7","/","'"]);
+addEventListener("message",e=>{const d=e.data;if(!d||d.pgGameAd!==1||!gf.contentWindow||e.source!==gf.contentWindow||e.origin==="null")return;
+ const tell=m=>{m.pgGameAd=1;try{e.source.postMessage(m,e.origin)}catch(x){}};
+ if(d.cmd=="status")Ads.sdk().then(ok=>tell({cmd:"status",ok}));
+ else if(d.cmd=="show"&&(d.kind=="i"||d.kind=="r"))Ads.gameAd(d.kind,st=>tell({cmd:"state",id:d.id,state:st}))});
 function gameKeys(){try{const d=gf.contentDocument,w=gf.contentWindow;if(!d||d.__pgKeys)return;d.__pgKeys=1;
  w.addEventListener("keydown",e=>{const t=e.target||{},tag=t.tagName||"";if(e.ctrlKey||e.metaKey)return;
   if(e.key==="Tab"){e.preventDefault();return}
   if(BLK.has(e.key)&&!TXT.test(tag)&&!/^(BUTTON|A)$/.test(tag)&&!t.isContentEditable)e.preventDefault()},true)}catch(e){}}
 function sendKey(type,e){try{const w=gf.contentWindow,d=gf.contentDocument;(d.activeElement||d.body).dispatchEvent(new w.KeyboardEvent(type,{key:e.key,code:e.code,keyCode:e.keyCode,which:e.which,repeat:e.repeat,shiftKey:e.shiftKey,altKey:e.altKey,bubbles:true,cancelable:true}))}catch(x){}}
-const adBusy=()=>window.__pgAdBusy||window.__pgGameAdBusy;
+const adBusy=()=>window.__pgAdBusy;
 ["keydown","keyup"].forEach(t=>addEventListener(t,e=>{
  if(!started||gf.hidden||!inFs()||adBusy()||e.ctrlKey||e.metaKey||(e.altKey&&e.key!=="Alt")||e.key==="Escape"||/^F\d+$/.test(e.key)||TXT.test((document.activeElement||{}).tagName||""))return;
  e.preventDefault();e.stopImmediatePropagation();if(t=="keydown")focusGame();sendKey(t,e)},true));
