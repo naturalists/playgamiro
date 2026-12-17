@@ -1,50 +1,78 @@
 [
-  {
-    "name": "Orbit Hop",
-    "description": "Tap and release to hop between orbiting planets. Collect stars, chain perfect hops, finish missions, unlock new ships and fly through eight colourful zones. Do not fall behind.",
-    "cover": "covers/orbit-hop.webp",
-    "iframe": "games/orbit-hop/index.html",
-    "category": "Arcade",
-    "ratio": "5:8",
-    "featured": true,
-    "badge": "New"
-  },
-  {
-    "name": "Dead Lights",
-    "description": "Top-down pixel-art zombie survival. Hold back the dark with your flashlight, grab new weapons, spend your coins in the shop and survive endless waves. WASD to move, mouse to aim and shoot, or use the two thumb sticks on a touch screen.",
-    "cover": "covers/dead-lights.webp",
-    "iframe": "games/dead-lights/index.html",
-    "category": "Action",
-    "ratio": "16:9",
-    "badge": "New"
-  },
-  {
-    "name": "Deep Mine: Adventure",
-    "description": "Mine ore in a glowing cave, time your hits in the green zone, spend your gems in the shop and dig deeper. Hold left or right to move, click or press E to mine, or use touch.",
-    "cover": "covers/deep-mine-adventure.webp",
-    "iframe": "games/deep-mine-adventure/index.html",
-    "category": "Adventure",
-    "ratio": "16:9",
-    "anyOrientation": true,
-    "badge": "New"
-  },
-  {
-    "name": "Boulder Throw",
-    "description": "Time your throw in the green zone and launch a giant boulder as far as you can. Drink potions for a boost and explore new zones. Tap, click or press Space.",
-    "cover": "covers/boulder-throw.webp",
-    "iframe": "games/boulder-throw/index.html",
-    "category": "Arcade",
-    "ratio": "16:9",
-    "anyOrientation": true,
-    "badge": "New"
-  },
-  {
-    "name": "Star Blaster",
-    "description": "Slide left and right, blast the meteors, grab power-ups, charge your Nova and beat the Mother Rock boss. Move with the mouse, touch, arrow keys or A and D. Space fires the Nova.",
-    "cover": "covers/star-blaster.webp",
-    "iframe": "games/star-blaster/index.html",
-    "category": "Shooter",
-    "ratio": "2:3",
-    "badge": "New"
-  }
+    {
+        "name":  "Orbit Hop",
+        "description":  "Tap and release to hop between orbiting planets. Collect stars, chain perfect hops, finish missions, unlock new ships and fly through eight colourful zones. Do not fall behind.",
+        "cover":  "covers/orbit-hop.webp",
+        "iframe":  "games/orbit-hop/index.html",
+        "category":  "Arcade",
+        "ratio":  "5:8",
+        "featured":  true,
+        "badge":  "New"
+    },
+    {
+        "name":  "Dead Lights",
+        "description":  "Top-down pixel-art zombie survival. Hold back the dark with your flashlight, grab new weapons, spend your coins in the shop and survive endless waves. WASD to move, mouse to aim and shoot, or use the two thumb sticks on a touch screen.",
+        "cover":  "covers/dead-lights.webp",
+        "iframe":  "games/dead-lights/index.html",
+        "category":  "Action",
+        "ratio":  "16:9",
+        "badge":  "New"
+    },
+    {
+        "name":  "Deep Mine: Adventure",
+        "description":  "Mine ore in a glowing cave, time your hits in the green zone, spend your gems in the shop and dig deeper. Hold left or right to move, click or press E to mine, or use touch.",
+        "cover":  "covers/deep-mine-adventure.webp",
+        "iframe":  "games/deep-mine-adventure/index.html",
+        "category":  "Adventure",
+        "ratio":  "16:9",
+        "anyOrientation":  true,
+        "badge":  "New"
+    },
+    {
+        "name":  "Boulder Throw",
+        "description":  "Time your throw in the green zone and launch a giant boulder as far as you can. Drink potions for a boost and explore new zones. Tap, click or press Space.",
+        "cover":  "covers/boulder-throw.webp",
+        "iframe":  "games/boulder-throw/index.html",
+        "category":  "Arcade",
+        "ratio":  "16:9",
+        "anyOrientation":  true,
+        "badge":  "New"
+    },
+    {
+        "name":  "Star Blaster",
+        "description":  "Slide left and right, blast the meteors, grab power-ups, charge your Nova and beat the Mother Rock boss. Move with the mouse, touch, arrow keys or A and D. Space fires the Nova.",
+        "cover":  "covers/star-blaster.webp",
+        "iframe":  "games/star-blaster/index.html",
+        "category":  "Shooter",
+        "ratio":  "2:3",
+        "badge":  "New"
+    },
+    {
+        "name":  "HexGL",
+        "description":  "Race a hover ship around a futuristic 3D track at top speed. Arrow keys to steer.",
+        "cover":  "covers/hexgl.webp",
+        "iframe":  "games/hexgl/index.html",
+        "category":  "Racing",
+        "ratio":  "16:9",
+        "badge":  "New",
+        "featured":  true
+    },
+    {
+        "name":  "Cuberun",
+        "description":  "Fly through a neon 3D world and dodge the cubes as the speed climbs. A and D or arrow keys. Contains flashing lights.",
+        "cover":  "covers/cuberun.webp",
+        "iframe":  "games/cuberun/index.html",
+        "category":  "Skill",
+        "ratio":  "16:9",
+        "badge":  "New"
+    },
+    {
+        "name":  "Astray",
+        "description":  "Roll a ball through a 3D maze that grows with every level. Arrow keys.",
+        "cover":  "covers/astray.webp",
+        "iframe":  "games/astray/index.html",
+        "category":  "Puzzle",
+        "ratio":  "16:9",
+        "badge":  "New"
+    }
 ]

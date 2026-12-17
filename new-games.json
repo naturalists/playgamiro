@@ -1,0 +1,30 @@
+[
+  {
+    "name": "HexGL",
+    "description": "Race a hover ship around a futuristic 3D track at top speed. Arrow keys to steer.",
+    "cover": "covers/hexgl.webp",
+    "iframe": "games/hexgl/index.html",
+    "category": "Racing",
+    "ratio": "16:9",
+    "badge": "New",
+    "featured": true
+  },
+  {
+    "name": "Cuberun",
+    "description": "Fly through a neon 3D world and dodge the cubes as the speed climbs. A and D or arrow keys. Contains flashing lights.",
+    "cover": "covers/cuberun.webp",
+    "iframe": "games/cuberun/index.html",
+    "category": "Skill",
+    "ratio": "16:9",
+    "badge": "New"
+  },
+  {
+    "name": "Astray",
+    "description": "Roll a ball through a 3D maze that grows with every level. Arrow keys.",
+    "cover": "covers/astray.webp",
+    "iframe": "games/astray/index.html",
+    "category": "Puzzle",
+    "ratio": "16:9",
+    "badge": "New"
+  }
+]
