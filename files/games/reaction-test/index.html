@@ -1,6 +1,0 @@
-<!doctype html><html lang="en"><head><script src="../../js/log.js"></script><script src="../_lib/fit.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reaction Test</title><style>
-html,body{margin:0;height:100%}button{width:100%;height:100%;border:0;background:#26215c;color:#fff;font:700 clamp(22px,5vw,44px) system-ui,sans-serif;touch-action:manipulation;cursor:pointer}small{display:block;font-size:.5em;opacity:.8;margin-top:12px}.wait{background:#b3324a}.go{background:#1f9d55}</style></head><body><button id="b">Reaction Test<small>Click or tap to start</small></button><script>
-var b=document.getElementById("b"),s=0,t,t0,best=0;function show(a,c,k){b.className=k||"";b.innerHTML=a+"<small>"+c+"</small>"}
-b.addEventListener("pointerdown",go);b.addEventListener("keydown",function(e){if(!e.repeat&&(e.key===" "||e.key==="Enter")){e.preventDefault();go()}});
-function go(){if(s===0){s=1;show("Wait for green","Do not click yet","wait");t=setTimeout(function(){s=2;t0=performance.now();show("CLICK!","Now","go")},1200+Math.random()*2800)}else if(s===1){clearTimeout(t);s=0;show("Too soon","Click to try again")}else{var ms=Math.round(performance.now()-t0);best=best?Math.min(best,ms):ms;s=0;show(ms+" ms","Best "+best+" ms. Click to go again")}}
-</script></body></html>
