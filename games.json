@@ -74,5 +74,115 @@
         "category":  "Puzzle",
         "ratio":  "16:9",
         "badge":  "New"
+    },
+    {
+        "name":  "Tower Blocks 3D",
+        "description":  "",
+        "cover":  "games/tower-blocks/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Breakout 3D",
+        "description":  "",
+        "cover":  "games/breakout-3d/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "3D Block Stack",
+        "description":  "",
+        "cover":  "games/block-stack-3d/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Open Runner",
+        "description":  "",
+        "cover":  "games/open-runner/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Airplane Go",
+        "description":  "",
+        "cover":  "games/airplane-go/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Block Drop 3D",
+        "description":  "",
+        "cover":  "games/block-drop-3d/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Traffic Run",
+        "description":  "",
+        "cover":  "games/traffic-run/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Drone World",
+        "description":  "",
+        "cover":  "games/drone-world/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Roll \u0026 Grow",
+        "description":  "",
+        "cover":  "games/roll-and-grow/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Cube World",
+        "description":  "",
+        "cover":  "games/cube-world/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
+    },
+    {
+        "name":  "Anti-Chess 3D",
+        "description":  "",
+        "cover":  "games/anti-chess-3d/cover.png",
+        "iframe":  "",
+        "category":  "3D",
+        "ratio":  "",
+        "featured":  false,
+        "badge":  ""
     }
 ]

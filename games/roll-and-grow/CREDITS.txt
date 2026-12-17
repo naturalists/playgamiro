@@ -1,0 +1,2 @@
+Source: https://github.com/kevinpostal/katamari-js
+License: MIT
