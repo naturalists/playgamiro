@@ -1,2 +1,0 @@
-Source: https://github.com/bigsk1/tetris
-License: MIT

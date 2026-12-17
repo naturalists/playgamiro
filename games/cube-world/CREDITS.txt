@@ -1,2 +1,0 @@
-Source: https://github.com/stateloop-connected/source-cube-world
-License: MIT

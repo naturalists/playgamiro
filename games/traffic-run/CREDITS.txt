@@ -1,2 +1,0 @@
-Source: https://github.com/smarlify/traffic-run-game
-License: MIT

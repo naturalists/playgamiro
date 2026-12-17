@@ -1,2 +1,0 @@
-Source: https://github.com/aiwongs/airplane_go_reborn
-License: MIT

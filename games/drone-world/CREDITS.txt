@@ -1,2 +1,0 @@
-Source: https://github.com/stateloop-connected/source-drone-world
-License: MIT
